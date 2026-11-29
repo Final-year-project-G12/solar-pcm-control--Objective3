@@ -1,0 +1,6 @@
+{"steps": 50000, "E_del_annual_kWh": 1365.66, "hyg_share_days": 0.76, "shield_h": 758.33, "reward": 10609.36, "feasible": true, "wall_s": 77.3}
+{"steps": 100000, "E_del_annual_kWh": 1365.66, "hyg_share_days": 0.76, "shield_h": 758.33, "reward": 10609.36, "feasible": true, "wall_s": 163.2}
+{"steps": 150000, "E_del_annual_kWh": 1365.66, "hyg_share_days": 0.76, "shield_h": 758.33, "reward": 10609.36, "feasible": true, "wall_s": 249.4}
+{"steps": 200000, "E_del_annual_kWh": 1365.66, "hyg_share_days": 0.76, "shield_h": 758.33, "reward": 10609.36, "feasible": true, "wall_s": 335.3}
+{"steps": 250000, "E_del_annual_kWh": 1365.66, "hyg_share_days": 0.76, "shield_h": 758.33, "reward": 10609.36, "feasible": true, "wall_s": 423.2}
+{"steps": 300000, "E_del_annual_kWh": 1365.66, "hyg_share_days": 0.76, "shield_h": 758.33, "reward": 10609.36, "feasible": true, "wall_s": 509.9}

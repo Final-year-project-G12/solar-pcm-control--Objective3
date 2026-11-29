@@ -1,7 +1,7 @@
 """
 app/portal_ui.py - the Objective-3 portal user interface, ported from tamilnadu/scripts/streamlit_portal.py.
 
-The same file lives in rajasthan/app/ and uttarakhand/app/ (each state folder stays self-contained; keep the two copies identical).
+The same file lives in rajasthan/app/ and uttarakhand/legacy_50L/app/ (each state folder stays self-contained; keep the two copies identical).
 The state's own app (app/streamlit_app.py) supplies an *adapter* dict `P`, so every state shows the same portal on its own simulator.
 
 What the portal shows (the Tamil Nadu design):

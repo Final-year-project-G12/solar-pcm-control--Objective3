@@ -1,0 +1,26 @@
+{
+ "0": {
+  "cid": "xA1_dqn",
+  "tag": "xA1",
+  "algo": "dqn",
+  "median_seed": 0,
+  "clears_band": true,
+  "median_cut_h": 653.0733506944443
+ },
+ "1": {
+  "cid": "xA1_dqn",
+  "tag": "xA1",
+  "algo": "dqn",
+  "median_seed": 1,
+  "clears_band": false,
+  "median_cut_h": 72.13736979166663
+ },
+ "2": {
+  "cid": "xA1_dqn",
+  "tag": "xA1",
+  "algo": "dqn",
+  "median_seed": 1,
+  "clears_band": false,
+  "median_cut_h": 60.81336805555554
+ }
+}

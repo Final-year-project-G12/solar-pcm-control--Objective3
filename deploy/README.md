@@ -1,7 +1,7 @@
 # Deploying the combined dashboard (Streamlit Community Cloud, free)
 
 The combined app is `streamlit_app.py` at the repo root. Every state page runs that state's own portal (the Tamil Nadu design: a Live Controller tab
-and a Deployment & ML Models tab): `rajasthan/app/streamlit_app.py`, `uttarakhand/app/streamlit_app.py` and `tamilnadu/scripts/streamlit_portal.py`.
+and a Deployment & ML Models tab): `rajasthan/app/streamlit_app.py`, `uttarakhand/legacy_50L/app/streamlit_app.py` and `tamilnadu/scripts/streamlit_portal.py`.
 The Tamil Nadu page also keeps its saved result dashboards in an expander.
 
 ## What is in the repo for this
@@ -40,7 +40,7 @@ pytest tests/test_hub_app.py
   If the app is killed for memory, run it on a small VM or Hugging Face Spaces instead; nothing else changes.
 * **One state runs at a time per server process.** `hub/state_runner.py` serialises state pages with a lock because both states
   define a package named `o3`. Two visitors on different states queue behind each other.
-* **Repo size.** The git pack is about 515 MB (many tracked training checkpoints under `uttarakhand/results/`). Streamlit Cloud clones the
+* **Repo size.** The git pack is about 515 MB (many tracked training checkpoints under `uttarakhand/legacy_50L/results/`). Streamlit Cloud clones the
   whole branch. If the clone is too slow or refused, drop old checkpoints from the `deploy` branch.
 * **Live mode** calls Open-Meteo from the server; it works from a cloud host but needs outbound internet.
 * **Saved Uttarakhand PPO models** were written by Python 3.12; loading them on another Python prints a harmless "Could not deserialize

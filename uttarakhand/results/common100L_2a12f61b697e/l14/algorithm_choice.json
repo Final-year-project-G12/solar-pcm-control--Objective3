@@ -1,0 +1,11 @@
+{
+ "rule": "addendum A1 algorithm_rule: largest median validation shield cut over main runs in regimes 0-2",
+ "median_cut_h": {
+  "dqn": 59.746,
+  "ppo": 7.782,
+  "rppo": 2.348,
+  "sac": 0.885
+ },
+ "chosen": "dqn",
+ "also_used_for": "sharing-B and forecast-value runs (best algorithm)"
+}

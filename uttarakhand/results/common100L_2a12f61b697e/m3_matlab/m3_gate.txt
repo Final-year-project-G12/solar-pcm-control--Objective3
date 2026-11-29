@@ -1,0 +1,4 @@
+M3 gate (plan, Objective 3 checkpoint 3): PASS
+records 273 | zero hard-limit hours 273 | energy closed 273
+largest closure 8.97e-10 kWh (4.87e-11 % of collector gain)
+MATLAB 26.2.0.3433840 (R2026b) Update 1

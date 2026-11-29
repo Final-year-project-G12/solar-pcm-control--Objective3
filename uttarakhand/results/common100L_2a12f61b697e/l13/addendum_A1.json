@@ -1,0 +1,51 @@
+{
+ "name": "A1",
+ "kind": "EXPLORATORY addendum (not confirmatory)",
+ "created_utc": "2026-11-28T19:03:14.176325+00:00",
+ "registered_after": "L14 stage 1 (regimes 1, 3) finished; stage 2 running; before any A1 training, before L15 and L16",
+ "preregistration_sha256": "8dbae6adfda68e6dd2fd51003e1bd2da571ffefdb01c4363254639a40557440d",
+ "regimes": [
+  0,
+  1,
+  2
+ ],
+ "regime_3_excluded": "water-only, B0 has 6.5 shield h/yr, below its 17.7 h band (H2: no DRL headroom)",
+ "change": "lam only: lam_A1 = 2 x the training-year break-even rate against B1 (selected parameters); all other weights, acceptance R12, checkpoint rule, selection rule, deployment, seeds 0-4, budget 300k and AnEn training as registered",
+ "lam_rationale": "at 2 x break-even a B1-like trade-off earns clearly more than B0, so a learner that finds it is rewarded, while delivery still costs ~half of what a shield hour earns at B1's rate",
+ "per_regime": {
+  "0": {
+   "lam_registered": 0.5764145447068098,
+   "lam_breakeven_B1_train": 1.0141656700468593,
+   "weights_override": {
+    "lam": 2.0283313400937186
+   },
+   "train_B0_shield_h": 759.8697916666667,
+   "train_B1_shield_h": 68.57638888888889,
+   "train_nonshield_return_gap_B0_minus_B1": 701.0860370270984
+  },
+  "1": {
+   "lam_registered": 0.668259476068127,
+   "lam_breakeven_B1_train": 1.5055412681079836,
+   "weights_override": {
+    "lam": 3.011082536215967
+   },
+   "train_B0_shield_h": 655.4340277777778,
+   "train_B1_shield_h": 198.34201388888889,
+   "train_nonshield_return_gap_B0_minus_B1": 688.1708902323098
+  },
+  "2": {
+   "lam_registered": 0.6336347197106691,
+   "lam_breakeven_B1_train": 1.105897261317708,
+   "weights_override": {
+    "lam": 2.211794522635416
+   },
+   "train_B0_shield_h": 691.25,
+   "train_B1_shield_h": 141.38888888888889,
+   "train_nonshield_return_gap_B0_minus_B1": 608.0898968828897
+  }
+ },
+ "algorithm_rule": "ONE algorithm: the one with the largest median validation shield cut (B0 - run, chosen checkpoint) over its main-tag runs in regimes 0, 1 and 2 (stages 1-2); ties -> PPO",
+ "selection_rule": "as selection_L15 (>= 3 of 5 seeds accepted, median cut, median-seed 7-day block bootstrap 95 % lower bound > band_shield_h), run on 2020-2021; no refit",
+ "test_rule": "the A1 policy (median accepted seed) is evaluated inside the SAME one-shot L16 test run as every other controller and reported in a separate, labelled column; it never replaces the confirmatory L15 decision",
+ "breakeven_source": "l13/addendum_A1_breakeven_train.csv"
+}
