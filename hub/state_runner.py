@@ -32,8 +32,12 @@ STATES = {
                       paths=[REPO / "rajasthan"], env={"O2_RAJASTHAN_ROOT": str(VENDOR_RJ)}),
     "tamilnadu": dict(label="Tamil Nadu", root=REPO / "tamilnadu", app="scripts/streamlit_portal.py",
                       paths=[REPO / "tamilnadu", VENDOR_TN], env={"O2_ROOT": str(VENDOR_TN)}),
-    "uttarakhand": dict(label="Uttarakhand", root=REPO / "uttarakhand", app="app/streamlit_app.py",
+    # the rebuilt O3 (100 L at 175 L/day, L16 done): a read-only results dashboard
+    "uttarakhand": dict(label="Uttarakhand", root=REPO / "uttarakhand", app="app/results_app.py",
                         paths=[REPO / "uttarakhand"], env={}),
+    # the interactive portal of the archived 50 L study (uttarakhand/legacy_50L/)
+    "uttarakhand_50L": dict(label="Uttarakhand (archived 50 L)", root=REPO / "uttarakhand" / "legacy_50L",
+                            app="app/streamlit_app.py", paths=[REPO / "uttarakhand" / "legacy_50L"], env={}),
 }
 _OWNED_ROOTS = [REPO / "rajasthan", REPO / "uttarakhand", REPO / "tamilnadu", VENDOR_RJ, VENDOR_TN]
 _PLAIN_NAMES = {"o3", "config", "config_O2", "src", "app", "scripts", "conftest", "portal_ui"}   # top-level names the states reuse

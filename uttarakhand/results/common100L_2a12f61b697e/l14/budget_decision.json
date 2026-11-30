@@ -1,0 +1,15 @@
+{
+ "rule": "preregistration budget_rule",
+ "steady_rates_steps_per_s": {
+  "ppo": 600,
+  "dqn": 180,
+  "sac": 70,
+  "rppo": 60
+ },
+ "rates_source": "l14/benchmark/*/r1/seed0/val_scores.csv (rppo: first segment excluded, the laptop slept: 79770 s for 8333 steps)",
+ "stage1_cpu_h_at_600k": 67.0,
+ "parallel": 6,
+ "stage1_wall_h_at_600k": 11.2,
+ "decision": "300000 steps for every algorithm (projection above the pre-registered 10 h)",
+ "steps": 300000
+}

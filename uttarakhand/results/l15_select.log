@@ -1,0 +1,43 @@
+﻿             cid  regime  n_seeds  n_accepted  eligible  median_cut_h  median_seed  cut_lo95  cut_hi95  band_shield_h  clears_band  E_del_ratio_median  hyg_median  B0_hyg  B0_shield_h  exploratory
+0       main_dqn       0        5           5      True       143.474            1   107.132   185.009        247.573        False               0.987       0.759   0.759      758.330        False
+1       main_dqn       1        5           4      True        23.862            1     0.980     3.377        153.379        False               0.988       0.693   0.693      612.870        False
+2       main_dqn       2        5           5      True        24.513            2    17.695    32.065        164.738        False               0.998       0.608   0.608      657.718        False
+3       main_dqn       3        5           5      True         0.076            2     0.029     0.134         17.725        False               0.998       0.203   0.203        6.466        False
+4       main_ppo       0        5           3      True         7.782            4     5.625    10.180        247.573        False               0.996       0.756   0.759      758.330        False
+5       main_ppo       1        5           5      True         0.209            2     0.100     0.341        153.379        False               1.000       0.693   0.693      612.870        False
+6       main_ppo       2        5           2     False         4.936            0     0.323     0.731        164.738        False               0.990       0.603   0.608      657.718        False
+7       main_ppo       3        5           4      True         0.046            0     0.018     0.076         17.725        False               0.999       0.203   0.203        6.466        False
+8      main_rppo       0        5           4      True        16.722            0     8.060    48.666        247.573        False               0.996       0.758   0.759      758.330        False
+9      main_rppo       1        5           3      True         0.003            1     0.000     0.010        153.379        False               1.000       0.693   0.693      612.870        False
+10     main_rppo       2        5           3      True         1.143            1     0.262     2.645        164.738        False               0.994       0.607   0.608      657.718        False
+11     main_rppo       3        5           3      True         0.000            0     0.000     0.000         17.725        False               1.000       0.203   0.203        6.466        False
+12      main_sac       0        5           4      True        12.464            0     9.960    16.704        247.573        False               0.995       0.756   0.759      758.330        False
+13      main_sac       1        5           4      True         0.000            0     0.000     0.000        153.379        False               1.000       0.693   0.693      612.870        False
+14      main_sac       2        5           5      True         0.885            0     0.203     1.854        164.738        False               0.998       0.607   0.608      657.718        False
+15      main_sac       3        5           3      True         0.000            1     0.000     0.000         17.725        False               0.999       0.203   0.203        6.466        False
+16  sharingB_dqn       0        5           4      True         7.019            2     3.104     5.449        247.573        False               0.998       0.759   0.759      758.330        False
+17  sharingB_dqn       1        5           4      True        11.105            0     8.199    31.621        153.379        False               0.998       0.693   0.693      612.870        False
+18  sharingB_dqn       2        5           4      True         0.344            0     0.038     0.173        164.738        False               0.998       0.608   0.608      657.718        False
+19  sharingB_dqn       3        5           3      True         0.107            2     0.031     0.204         17.725        False               0.998       0.203   0.203        6.466        False
+[
+ {
+  "regime": 0,
+  "cid": "B0",
+  "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+ },
+ {
+  "regime": 1,
+  "cid": "B0",
+  "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+ },
+ {
+  "regime": 2,
+  "cid": "B0",
+  "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+ },
+ {
+  "regime": 3,
+  "cid": "B0",
+  "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+ }
+]

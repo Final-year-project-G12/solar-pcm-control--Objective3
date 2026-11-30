@@ -1,0 +1,17 @@
+﻿{
+ "0": {
+  "ua_W_K": 40.0,
+  "rmse_f_melt": 0.07045881578717549,
+  "calibration": "B0, 2019 (train), 150 s"
+ },
+ "1": {
+  "ua_W_K": 40.0,
+  "rmse_f_melt": 0.05435316405037142,
+  "calibration": "B0, 2019 (train), 150 s"
+ },
+ "2": {
+  "ua_W_K": 40.0,
+  "rmse_f_melt": 0.061854852535729775,
+  "calibration": "B0, 2019 (train), 150 s"
+ }
+}

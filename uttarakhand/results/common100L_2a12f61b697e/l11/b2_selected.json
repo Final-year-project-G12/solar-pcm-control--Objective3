@@ -1,0 +1,66 @@
+{
+ "0": {
+  "params": {
+   "theta_top_C": 70,
+   "theta_pcm_C": 58,
+   "ghi_ahead_Wm2": 500,
+   "horizon_h": 4,
+   "theta_pcm_pre_C": 55.0
+  },
+  "E_del_annual_kWh": 1304.0611564570877,
+  "shield_h": 14.922309027777779,
+  "hyg_share_days": 0.7575342465753425,
+  "B0_E": 1365.6599657030524,
+  "B0_shield_h": 758.3298611111111,
+  "B0_hyg": 0.7589041095890411,
+  "n_feasible": 6
+ },
+ "1": {
+  "params": {
+   "theta_top_C": 68,
+   "theta_pcm_C": 58,
+   "ghi_ahead_Wm2": 500,
+   "horizon_h": 4,
+   "theta_pcm_pre_C": 55.0
+  },
+  "E_del_annual_kWh": 1387.3998323619574,
+  "shield_h": 95.22612847222223,
+  "hyg_share_days": 0.6931506849315068,
+  "B0_E": 1447.9009498511796,
+  "B0_shield_h": 612.8697916666666,
+  "B0_hyg": 0.6931506849315068,
+  "n_feasible": 6
+ },
+ "2": {
+  "params": {
+   "theta_top_C": 64,
+   "theta_pcm_C": 57,
+   "ghi_ahead_Wm2": 500,
+   "horizon_h": 4,
+   "theta_pcm_pre_C": 54.0
+  },
+  "E_del_annual_kWh": 1475.6184692088773,
+  "shield_h": 59.332465277777786,
+  "hyg_share_days": 0.6027397260273972,
+  "B0_E": 1535.0447222282567,
+  "B0_shield_h": 657.7183159722222,
+  "B0_hyg": 0.6082191780821917,
+  "n_feasible": 8
+ },
+ "3": {
+  "params": {
+   "theta_top_C": 64,
+   "theta_pcm_C": 62,
+   "ghi_ahead_Wm2": 300,
+   "horizon_h": 4,
+   "theta_top_pre_C": 61.0
+  },
+  "E_del_annual_kWh": 1608.772333509426,
+  "shield_h": 0.0,
+  "hyg_share_days": 0.2027397260273972,
+  "B0_E": 1614.6468227273356,
+  "B0_shield_h": 6.466145833333333,
+  "B0_hyg": 0.2027397260273972,
+  "n_feasible": 9
+ }
+}

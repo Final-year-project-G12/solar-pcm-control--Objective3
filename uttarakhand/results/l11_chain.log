@@ -1,0 +1,52 @@
+  7/72
+  14/72
+  21/72
+  28/72
+  35/72
+  42/72
+  49/72
+  56/72
+  63/72
+  70/72
+0 B1 {'theta_top_C': 70, 'theta_pcm_C': 58} 0.9581 47.4 | B2 0.9549 14.9
+1 B1 {'theta_top_C': 68, 'theta_pcm_C': 58} 0.9614 163.9 | B2 0.9582 95.2
+2 B1 {'theta_top_C': 64, 'theta_pcm_C': 57} 0.964 112.8 | B2 0.9613 59.3
+3 B1 {'theta_top_C': 64, 'theta_pcm_C': 62} 0.9961 0.0 | B2 0.9964 0.0
+  9/96
+  18/96
+  27/96
+  36/96
+  45/96
+  54/96
+  63/96
+  72/96
+  81/96
+  90/96
+304 runs
+  30/304
+  60/304
+  90/304
+  120/304
+  150/304
+  180/304
+  210/304
+  240/304
+  270/304
+  300/304
+    regime            metric        band
+0        0  E_del_annual_kWh   58.313367
+1        0  E_del_window_kWh   58.136351
+2        0          shield_h  247.572900
+3        0    hyg_share_days    0.003417
+4        1  E_del_annual_kWh   29.275193
+5        1  E_del_window_kWh   29.476072
+6        1          shield_h  153.378744
+7        1    hyg_share_days    0.002888
+8        2  E_del_annual_kWh   23.359930
+9        2  E_del_window_kWh   23.288959
+10       2          shield_h  164.738261
+11       2    hyg_share_days    0.003147
+12       3  E_del_annual_kWh    3.377805
+13       3  E_del_window_kWh    3.299038
+14       3          shield_h   17.725272
+15       3    hyg_share_days    0.001826

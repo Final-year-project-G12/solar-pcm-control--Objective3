@@ -2,4 +2,13 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-results/demo_logs/
+legacy_50L/results/demo_logs/
+
+# rebuilt O3 (100 L at 175 L/day): large, regenerable or released elsewhere
+results/common100L_2a12f61b697e/l14/**/ckpt_*.zip
+results/common100L_2a12f61b697e/l14/_superseded/**/*.zip
+results/common100L_2a12f61b697e/l12/fc_cache/
+# hourly records of the one-shot test, report years and stress runs: zipped as assets of the GitHub release
+# o3-uttarakhand-100L-results (see docs/FINDINGS_COMMON100L.md)
+results/common100L_2a12f61b697e/l16/hourly/
+results/common100L_2a12f61b697e/l16/hourly_stress/

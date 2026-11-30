@@ -1,0 +1,116 @@
+# ============================================================================
+# o3c_config.yaml -- Objective 3, Uttarakhand, 100 L / 2.0 m2 plant at 175 L/day (Unified Rebuild Plan Rev 13, Part C;
+# O2 branch uttarakhand-o2-175L, commit 6f86781, contract obj3_contract_v3.0_uttarakhand_100L_d175_2026-11-23).
+# Every value is an O3 CHOICE unless a source is named. Its SHA-256 is written into every result file.
+# Decisions D1-D9: docs/O3_COMMON100L_PLAN.md section 2.
+# ============================================================================
+version: o3c_uttarakhand_100L_d175_v1_2026-11-24
+
+plant_hash: 2a12f61b697e              # O2 hardware hash incl. the demand profile (contract o2_confirmatory_test.plant_hash)
+regimes: [0, 1, 2, 3]
+installed:                            # contract o2_result; verify_contract() refuses any other installed design
+  0: pcm                              # PureTemp 58, R 40 mm, 39.8 %, 140 capsules, staggered, 33.4 kg
+  1: pcm                              # PureTemp 58, R 40 mm, 39.8 %, 140 capsules, single-layer, 33.4 kg (weakest PCM case)
+  2: pcm                              # savE OM55, R 36.1 mm, 40.0 %, 190 capsules, radial, 35.0 kg
+  3: water_only                       # 100 L water-only tank
+primary_regime: 1                     # largest population (23 points) and the smallest PCM margin: the stress case
+
+time_step_s:                          # D2 (contract time_step_s; O2 L3 gate at 175 L/day: 37.5 s fails, 18.75 s passes)
+  train: 150
+  select_and_test: 18.75
+
+control:
+  interval_s: 3600
+  actions: {0: BYPASS, 1: ENABLE}
+
+stack_anchor:                         # D9: where the capsule stack sits in the 10-node tank (O2 robust anchors)
+  nominal: center                     # O2's single-anchor default; bottom / top are L13 robustness cases
+  robustness: [bottom, top]
+
+reset:                                # contract reset_scenarios (water 30 C); PCM state is ignored on the water-only tank
+  nominal_initial_water_C: 30.0
+  initial_pcm_states: [solid, mid, liquid]     # fully_solid / partially_charged / fully_liquid
+  train_random_initial_water_C: [20.0, 65.0]   # L13: uniform random start for training episodes only
+
+service:
+  primary_C: 45.0                     # R2
+  secondary_C: 50.0                   # R2, Uttarakhand only, never pooled
+  window_hours: [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8]   # O2 tes_metrics WINDOW_HOURS (18:00-09:00 local)
+
+safety:                               # contract safety_shield (kernel); the monitor is O3's plausibility layer (plan 8.4)
+  guard_water_C: 72.0
+  hard_water_C: 75.0
+  guard_pcm_C: 62.0
+  hard_pcm_C: 65.0
+  monitor:
+    ghi_max_over_clearsky_factor: 1.35   # GHI above 1.35 x clear-sky + 50 W/m2 is implausible
+    ghi_margin_Wm2: 50.0
+    ghi_night_max_Wm2: 20.0              # clear-sky 0 but sensor > 20 W/m2: implausible
+    stuck_hours: 6                       # identical daytime GHI readings for 6 h: stuck
+    t_water_range_C: [-5.0, 99.0]
+    t_amb_range_C: [-40.0, 55.0]
+    max_age_h: 2                         # reading older than 2 h: stale
+
+hygiene:                              # R9 / D6 (O2 src.design.box.hygiene: hourly minimum of the top node)
+  threshold_C: 60.0
+  min_hours: 1
+
+demand:
+  daily_total_L: 175.0                # contract fixed_system (docs/REBUILD_175L.md: 100 L/day profile x 1.75)
+  stochastic:                         # ASSUMED ranges (no measured Indian draw-off data; plan 8.6)
+    volume_factor_sd: 0.15
+    volume_factor_clip: [0.6, 1.4]
+    timing_shift_h: [-1, 0, 1]
+  forecast_error:                     # plan 10.3 demand forecast: schedule + injected error, never the true future draw
+    volume_sd: 0.15
+    timing_shift_h: [-1, 0, 1]
+
+domain_randomisation:                 # R16; declared once, before training (L13). Evaluation uses other seeds.
+  demand_scale: [0.57, 1.15]          # 100-200 L/day: covers O2's supp_case_d100 / d150 / d200 sensitivity cases
+  mains_offset_C: [-4.0, 2.0]         # O2 sensitivity used -4 K; the old O3 policy failed under a mains shift
+  collector_fr_tau_alpha_factor: [0.85, 1.0]   # degradation / soiling (plan 0.1 item 5)
+  ghi_sensor_noise_frac: 0.05
+  t_sensor_noise_C: 0.5
+
+seeds: [0, 1, 2, 3, 4]                # D7, R12
+
+observation:                          # O3 choices (as the legacy O3)
+  draw_threshold_kg: 0.5              # a draw >= 0.5 kg in the hour resets minutes_since_last_draw
+  minutes_since_draw_cap: 1440
+
+# ---------------------------------------------------------------- L11 (declared before any L11 run)
+baselines:
+  b1_grid:                            # B1 reactive rule: bypass if T_top >= theta_top or (PCM) T_pcm >= theta_pcm
+    theta_top_C: [60, 62, 64, 66, 68, 70, 72]
+    theta_pcm_C: [57, 58, 59, 60, 61, 62]          # 62 = never (the kernel PCM guard)
+  b2_grid:                            # B2 = tuned B1 + pre-emptive bypass when the store is within `offset` K of B1's threshold
+    horizon_h: 4                      # and the forecast GHI mean over the next 4 h is >= ghi_ahead
+    theta_pre_offset_K: [1, 2, 3]     # PCM tank: on T_pcm below B1's theta_pcm; water-only: on T_top below B1's theta_top
+    ghi_ahead_Wm2: [300, 500, 700]    # (2026-11-24: absolute 58-60 C thresholds sat above the tuned B1, so B2 == B1; corrected
+                                      #  before any test-year use, see docs/PROGRESS_COMMON100L.md)
+  tuning_rule: "largest validation shield-hour cut with annual 45 C delivery >= 95 % of B0 and hygiene share >= B0 share - 0.05 (provisional; the O3 band replaces the 0.05 in L15)"
+  b4_p_enable: 0.5
+near_oracle:
+  search_dt_s: 150                    # rollouts on the real kernel at the training step; the chosen actions are replayed at 18.75 s
+  block_lengths_h: [1, 2, 3, 4, 6, 8]
+  beam: 3                             # best single-block plans extended by a second block
+  span_to_local_hour: 9               # a day's plan is scored from 00:00 to 09:00 next day (end of O2's evening window)
+  objectives:
+    del: "maximise 45 C delivery over the span (tie: fewer shield seconds)"
+    shield: "minimise shield seconds over the span subject to span delivery >= 0.95 x the all-enable plan (tie: more delivery)"
+mpc:                                  # B3, plan 0.1 item 2
+  model_dt_s: 150
+  horizon_h: 24
+  start_offsets_h: [0, 1, 2, 3]
+  block_lengths_h: [1, 2, 3, 4, 6]
+  delivery_floor: 0.99                # plan delivery over the horizon >= 0.99 x the all-enable plan
+  tamb_forecast: persistence_24h      # T_amb(t+h) = T_amb(t+h-24) (measured)
+  objective: "minimise predicted shield seconds subject to the delivery floor (tie: more delivery); apply the first action"
+band:                                 # D4: O2's recipe (root-sum-square of the terms), applied to controller - B0
+  controllers: [B1_tuned, B1_top68_pcm60, B1_top66_pcm59]
+  dt_fine_s: 9.375
+  nodes_fine: 20
+  demand_factors: [0.8, 1.2]
+  mains_offsets_C: [-2.0, 2.0]
+  anchors: [bottom, top]
+  member_year: 2019                   # member points exist for 2016-2019 only (train role)

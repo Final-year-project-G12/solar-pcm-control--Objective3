@@ -72,7 +72,11 @@ def test_states_stay_isolated_and_switching_works(app):
         assert not app.exception, f"{page}: {[e.value for e in app.exception]}"
         assert app.title, f"{page}: no title rendered"
         origin = _o3_origin()
-        if state == "tamilnadu":
+        if state == "uttarakhand":
+            # default Uttarakhand view: the rebuilt O3 results dashboard (reads result files only, imports no o3 package)
+            assert any("Uttarakhand results" in t.value for t in app.title), f"{page}: results dashboard not shown"
+            assert origin == "" or "/uttarakhand/legacy_50L/o3/" in origin, f"{page} ran on {origin}"
+        elif state == "tamilnadu":
             # Tamil Nadu's portal imports o3 only when Run is pressed; before that no other state's o3 may be present
             assert origin == "" or "/tamilnadu/o3/" in origin, f"{page} ran on {origin}"
         elif state:
@@ -88,8 +92,14 @@ def test_no_red_banner_at_the_top_of_hub_pages(app):
 
 @pytest.mark.parametrize("page", ["hub/page_rajasthan.py", "hub/page_uttarakhand.py", "hub/page_tamilnadu.py"])
 def test_portal_runs_a_replay_on_every_state(app, page):
-    """Each state's portal (Tamil Nadu design): press Run on the default replay window; the metrics against the always-on pump appear."""
+    """Each state's portal (Tamil Nadu design): press Run on the default replay window; the metrics against the always-on pump appear.
+    Uttarakhand: the interactive portal is the archived 50 L study's, one radio choice away from the results dashboard."""
     app.switch_page(page).run()
+    if page.endswith("page_uttarakhand.py"):
+        view = [r for r in app.sidebar.radio if r.label == "Uttarakhand view"][0]
+        view.set_value("Interactive portal (archived 50 L study)").run()
+        assert not app.exception, [e.value[:300] for e in app.exception]
+        assert "/uttarakhand/legacy_50L/o3/" in _o3_origin(), _o3_origin()
     run = [b for b in app.sidebar.button if "Run" in b.label]
     assert run, f"{page}: no Run button in the sidebar"
     run[0].click().run()

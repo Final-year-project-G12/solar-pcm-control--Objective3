@@ -1,0 +1,5 @@
+4 jobs, 0 done, 4 to run, 1 at a time
+done benchmark/ppo/r1/seed0 rc=0 95s (elapsed 95s)
+done benchmark/dqn/r1/seed0 rc=0 200s (elapsed 300s)
+done benchmark/sac/r1/seed0 rc=0 915s (elapsed 1220s)
+done benchmark/rppo/r1/seed0 rc=0 80334s (elapsed 81560s)

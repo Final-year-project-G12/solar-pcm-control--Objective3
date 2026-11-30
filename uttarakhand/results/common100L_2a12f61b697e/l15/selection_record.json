@@ -1,0 +1,112 @@
+{
+ "regimes": {
+  "0": {
+   "policy": "B0",
+   "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+  },
+  "1": {
+   "policy": "B0",
+   "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+  },
+  "2": {
+   "policy": "B0",
+   "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+  },
+  "3": {
+   "policy": "B0",
+   "note": "no candidate clears the band: B0 stays the policy (plan 8.5)"
+  }
+ },
+ "preregistration_sha256": "8dbae6adfda68e6dd2fd51003e1bd2da571ffefdb01c4363254639a40557440d",
+ "o3_config_sha256": "0607ed2d11f99a6a",
+ "contract_sha256": "b1fee996739ea190",
+ "plant_hash": "2a12f61b697e",
+ "o3_config_sha256_full": "0607ed2d11f99a6a257c9ea988e15350b4eaca317118d4e15120615d1fcbe3ce",
+ "anen_spec": {
+  "K": 50,
+  "w": 0.25,
+  "criterion": "lowest mean CRPS over horizons 1-6, 2020-2021, archive 2016-2019, pooled",
+  "crps_pooled": 30.85507789398412,
+  "archive_final": "2016-2023 medoid + member points 2016-2019",
+  "released": {
+   "0": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "1": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "2": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "3": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "released_d1": {
+   "0": false,
+   "1": false,
+   "2": false,
+   "3": false
+  }
+ },
+ "anen_spec_sha256": "daa9e1bb8f1e87ebb2ef5b0d52cae50a8a8de3bbee14b677cf04bcc10eb30708",
+ "exploratory": {
+  "0": {
+   "addendum": "A1",
+   "policy": "DQN",
+   "algo": "dqn",
+   "cid": "xA1_dqn",
+   "seed": 0,
+   "model": "l14\\xA1\\dqn\\r0\\seed0\\best_model.zip",
+   "model_sha256": "cfd8b7c9b162fab514bb6b02c1ee5efd26520f28596c04455ab7c8579411a31a",
+   "clears_band": true,
+   "regime_context": false,
+   "note": "exploratory (addendum); reported apart, never the released policy"
+  },
+  "1": {
+   "addendum": "A1",
+   "policy": "DQN",
+   "algo": "dqn",
+   "cid": "xA1_dqn",
+   "seed": 1,
+   "model": "l14\\xA1\\dqn\\r1\\seed1\\best_model.zip",
+   "model_sha256": "a4b5c88913067785d0b50bd36eae83e43109cd9770836dcd840939df468e76d6",
+   "clears_band": false,
+   "regime_context": false,
+   "note": "exploratory (addendum); reported apart, never the released policy"
+  },
+  "2": {
+   "addendum": "A1",
+   "policy": "DQN",
+   "algo": "dqn",
+   "cid": "xA1_dqn",
+   "seed": 1,
+   "model": "l14\\xA1\\dqn\\r2\\seed1\\best_model.zip",
+   "model_sha256": "a313e6bf97244b98f9f9f9354c7b733645a1344fd9faf54ab67fca00e05a606d",
+   "clears_band": false,
+   "regime_context": false,
+   "note": "exploratory (addendum); reported apart, never the released policy"
+  }
+ },
+ "fingerprint_sha256": "e14092fc3f753c934321961b79ad4d5ccb2c90af136f31ece05429440e10b958"
+}

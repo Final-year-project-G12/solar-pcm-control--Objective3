@@ -1,0 +1,11 @@
+{
+ "run_id": "o3test_e14092fc3f75",
+ "fingerprint": "e14092fc3f753c934321961b79ad4d5ccb2c90af136f31ece05429440e10b958",
+ "selection_record": "l15\\selection_record.json",
+ "input_manifest_sha256": "906499ca006a7a145653376284b34ee097c376bebe608e390beecc5e3315a4aa",
+ "o3_config_sha256": "0607ed2d11f99a6a257c9ea988e15350b4eaca317118d4e15120615d1fcbe3ce",
+ "plant_hash": "2a12f61b697e",
+ "code_commit": "10726ff20c33383d916f55bc2fc3c0e613049dfd",
+ "exposure": "2006-2010 was used by Objective 2 twice (the one-shot test on the 100 L/day plant, water-only verdict, and the one-shot confirmatory test on this 175 L/day plant, run o2test_ddcba14a8015) and by the OLD (50 L) Uttarakhand Objective 3 test and its post-lock exploratory runs; 2022-2025 were O2 report-only years and 2024-2025 the legacy O2 held-out test. Old results were excluded from every new selection, but the evaluation is not project-blind (plan 1.5, 7.2).",
+ "utc": "2026-11-29T00:58:52.824956+00:00"
+}

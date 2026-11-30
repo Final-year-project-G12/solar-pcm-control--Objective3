@@ -1,0 +1,4 @@
+M2 gate (plan, Objective 3 checkpoint 2): PASS
+runs 12 | numbers match 12 | hygiene identical 12 | balance closed 12
+largest relative difference 5.31e-15 | largest MATLAB closure 4.02e-11 %
+MATLAB 26.2.0.3433840 (R2026b) Update 1

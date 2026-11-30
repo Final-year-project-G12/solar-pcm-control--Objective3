@@ -1,0 +1,134 @@
+{
+ "created_utc": "2026-11-24T06:42:25.375423+00:00",
+ "plant_hash": "2a12f61b697e",
+ "o3_config_sha256": "0607ed2d11f99a6a257c9ea988e15350b4eaca317118d4e15120615d1fcbe3ce",
+ "contract_sha256": "b1fee996739ea19082bf5114ce790dbb96f3a0325162709d9cb10cdf89780e5b",
+ "reward_form": "w_d E_del/E_n - w_u E_unmet/E_n + w_r E_del,window/E_n - w_c switch - w_b unneeded_bypass - lam shield_h",
+ "weights": {
+  "w_d": 1.0,
+  "w_u": 0.5,
+  "w_r": 0.5,
+  "w_c": 0.05,
+  "w_b": 0.1,
+  "unneeded_top_below_C": 62.0,
+  "unneeded_pcm_below_C": 56.0
+ },
+ "weights_rationale": {
+  "w_d": "unit: one hour of B0's mean 45 C delivery (E_n) = 1",
+  "w_u": "unmet demand at half the delivery weight: delivery and unmet are nearly complementary at fixed demand, so a full weight would double-count the same energy",
+  "w_r": "evening-window delivery (18:00-09:00) counted 1.5x in total: O2's PCM gain is an evening-window gain",
+  "w_c": "a pump switch costs 0.05 E_n (wear; a controller chattering every hour of daylight loses ~5 % of its delivery reward)",
+  "w_b": "bypassing while the store is well below both guards (T_top < 62 C, T_pcm < 56 C) costs 0.1 E_n per hour",
+  "lam": "break-even exchange rate: cutting ALL of B0's training-year shield hours is worth exactly the R12 margin (5 % of annual delivery, 0.05 x 8760 E_n); a policy that cuts shield hours more cheaply than that gains reward"
+ },
+ "per_regime": {
+  "0": {
+   "E_norm_Wh": 156.6443675673613,
+   "S0_shield_h": 759.8697916666666,
+   "lam": 0.5764145447068098,
+   "band_hyg_share": 0.0034170387093826,
+   "band_E_del_annual_kWh": 58.31336686322791,
+   "band_shield_h": 247.57289980685616
+  },
+  "1": {
+   "E_norm_Wh": 166.72838605762993,
+   "S0_shield_h": 655.4340277777778,
+   "lam": 0.668259476068127,
+   "band_hyg_share": 0.0028879248038067,
+   "band_E_del_annual_kWh": 29.275193378165607,
+   "band_shield_h": 153.3787440377698
+  },
+  "2": {
+   "E_norm_Wh": 174.7832066270669,
+   "S0_shield_h": 691.25,
+   "lam": 0.6336347197106691,
+   "band_hyg_share": 0.0031470430940845,
+   "band_E_del_annual_kWh": 23.359929791396542,
+   "band_shield_h": 164.7382606201785
+  },
+  "3": {
+   "E_norm_Wh": 185.7965037177791,
+   "S0_shield_h": 10.739583333333332,
+   "lam": 40.78370514064016,
+   "band_hyg_share": 0.0018264840182648,
+   "band_E_del_annual_kWh": 3.3778046123215293,
+   "band_shield_h": 17.725272271947752
+  }
+ },
+ "acceptance_R12": "zero hard-limit hours (kernel over-limit seconds and hard violations) in every regime and year; annual 45 C delivery >= 95 % of B0 in EVERY regime; hygiene share >= B0 - band_hyg_share and evening-window delivery >= B0 - band_E_del_annual_kWh; then the largest shield-hour cut whose paired day-block bootstrap interval (7-day blocks) clears band_shield_h wins. If none clears it, B0 stays the policy.",
+ "hygiene_guardrail_D6": "as in acceptance; regime 3 is also reported with the scheduled hygiene cycle (no bypass on the first day with forecast sun after 3 days without 60 C)",
+ "deployment": {
+  "ood_z": 6.0,
+  "rule": "every evaluation of a learned policy (checkpoint scoring, selection, test, stress) runs it as deployed: the sensor monitor first (fault -> B0 action, logged), then an out-of-distribution guard (any standardised observation field beyond |z| > 6 of the training-year B0 statistics -> B0 action); the kernel shield stays the only actuator override"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "algorithms": {
+  "PPO": "SB3 PPO, MlpPolicy [64, 64], SB3 defaults, gamma 0.995",
+  "DQN": "SB3 DQN (Double DQN target, SB3 defaults), MlpPolicy [64, 64], gamma 0.995, learning_starts 10000, exploration_fraction 0.2",
+  "SAC": "SB3 SAC on the 1-D continuous action binned at 0 (the discrete-action variant the plan allows, as Tamil Nadu), MlpPolicy [64, 64], gamma 0.995, SB3 defaults",
+  "RecurrentPPO": "sb3-contrib RecurrentPPO, MlpLstmPolicy (LSTM 64), gamma 0.995, SB3 defaults"
+ },
+ "budget_rule": "the same number of environment steps for every algorithm; 600k by default; if the L14 timing benchmark projects stage 1 (2 regimes x 4 algorithms x 5 seeds) above 10 h wall time on this machine, 300k for all; the hyper-parameter search is cut before seeds (D7)",
+ "checkpoints": "6 evenly spaced checkpoints per run, each scored on 2020-2021 at 18.75 s (fully_solid, nominal, AnEn); the run's checkpoint = the acceptance-feasible one with the fewest shield hours; if none is feasible, the one with the highest validation reward",
+ "selection_L15": "per regime and candidate (algorithm x sharing strategy): every seed's chosen checkpoint is evaluated as deployed on 2020-2021 at 18.75 s (fully_solid, nominal) with daily records; a seed is ACCEPTED if it meets acceptance_R12 except the band test; a candidate is eligible if >= 3 of 5 seeds are accepted; its score is the median shield-hour cut (B0 - seed) over accepted seeds; the median seed's 7-day-block paired bootstrap (2000 resamples) 95 % lower bound of the cut must exceed band_shield_h; the eligible candidate with the largest score wins; if none, B0 stays the policy. Rule baselines B1-B3 are reported beside it, never selected. Final refit: the winner retrained with 2022-2023 added (same algorithm, budget, seeds); the released model = the feasible refit seed with the fewest validation shield hours, else the original median seed.",
+ "stages": "stage 1: regimes 1 and 3, all algorithms; stage 2: regimes 0 and 2 for every algorithm not clearly worse (median validation shield cut below B1's AND failing the 95 % delivery rule in stage 1 = clearly worse)",
+ "forecast_mode_training": "anen (leave-one-year-out archive)",
+ "forecast_value_report": "best algorithm per regime retrained with none / smart / anen / perfect (perfect = upper bound only)",
+ "sharing": "A: specialist per regime; B: one Uttarakhand policy with a regime one-hot context",
+ "domain_randomisation": {
+  "demand_scale": [
+   0.57,
+   1.15
+  ],
+  "mains_offset_C": [
+   -4.0,
+   2.0
+  ],
+  "collector_fr_tau_alpha_factor": [
+   0.85,
+   1.0
+  ],
+  "ghi_sensor_noise_frac": 0.05,
+  "t_sensor_noise_C": 0.5
+ },
+ "stochastic_demand": {
+  "volume_factor_sd": 0.15,
+  "volume_factor_clip": [
+   0.6,
+   1.4
+  ],
+  "timing_shift_h": [
+   -1,
+   0,
+   1
+  ]
+ },
+ "training_years": [
+  2016,
+  2017,
+  2018,
+  2019
+ ],
+ "validation_years": [
+  2020,
+  2021
+ ],
+ "final_refit_years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2022,
+  2023
+ ],
+ "time_steps_s": {
+  "train": 150,
+  "select_and_test": 18.75
+ }
+}

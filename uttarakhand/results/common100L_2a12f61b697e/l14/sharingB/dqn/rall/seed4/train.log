@@ -1,0 +1,6 @@
+{"steps": 50000, "feasible": false, "shield_h": 504.77, "reward": 39052.72, "wall_s": 160.8}
+{"steps": 100000, "feasible": true, "shield_h": 508.21, "reward": 39536.95, "wall_s": 338.5}
+{"steps": 150000, "feasible": true, "shield_h": 493.47, "reward": 39529.72, "wall_s": 497.6}
+{"steps": 200000, "feasible": false, "shield_h": 498.91, "reward": 39280.22, "wall_s": 657.8}
+{"steps": 250000, "feasible": false, "shield_h": 411.72, "reward": 39053.4, "wall_s": 811.2}
+{"steps": 300000, "feasible": false, "shield_h": 452.74, "reward": 38791.85, "wall_s": 951.5}

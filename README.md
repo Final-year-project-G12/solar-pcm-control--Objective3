@@ -11,7 +11,7 @@ The project contains three state-specific implementations:
 |---|---|---|---|
 | [`rajasthan/`](rajasthan/) | Rajasthan | DQN (locked test, regime 1) and SAC (validation, regimes 0–2) | [`docs/OBJECTIVE_3_README.md`](rajasthan/docs/OBJECTIVE_3_README.md) |
 | [`tamilnadu/`](tamilnadu/) | Tamil Nadu | SAC, trained with a realistic smart-persistence forecast | [`docs/OBJECTIVE_3_README.md`](tamilnadu/docs/OBJECTIVE_3_README.md) |
-| [`uttarakhand/`](uttarakhand/) | Uttarakhand | PPO (recommended over DQN and SAC) | [`docs/FINDINGS.md`](uttarakhand/docs/FINDINGS.md) |
+| [`uttarakhand/`](uttarakhand/) | Uttarakhand | PPO (recommended over DQN and SAC) | [`legacy_50L/docs/FINDINGS.md`](uttarakhand/legacy_50L/docs/FINDINGS.md) (50 L, archived; rebuild: [`docs/O3_COMMON100L_PLAN.md`](uttarakhand/docs/O3_COMMON100L_PLAN.md)) |
 
 Headline results (each against an always-charge baseline, B0, with zero hard-limit violations): Tamil Nadu SAC keeps 97–99% of B0 delivery with 33–54% fewer safety-shield activations; Rajasthan's locked-test DQN keeps 98% with 61% fewer shield hours; Uttarakhand's PPO removes about 99% of shield time but gives up 8–11% of delivery. The states use different shield metrics and pass rules, so verdicts are not directly comparable. Forecasts are smart persistence on the clear-sky index rather than a perfect look-ahead.
 
