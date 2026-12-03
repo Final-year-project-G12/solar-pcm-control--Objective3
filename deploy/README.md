@@ -2,7 +2,7 @@
 
 The combined app is `streamlit_app.py` at the repo root. Every state page runs that state's own portal (the Tamil Nadu design: a Live Controller tab
 and a Deployment & ML Models tab): `rajasthan/app/streamlit_app.py`, `uttarakhand/legacy_50L/app/streamlit_app.py` and `tamilnadu/scripts/streamlit_portal.py`.
-The Tamil Nadu page also keeps its saved result dashboards in an expander.
+Tamil Nadu now has its own portal (`tamilnadu/o3c/portal.py`, started by that script): a Live Controller tab and a Results tab.
 
 ## What is in the repo for this
 | Path | Purpose |
@@ -10,7 +10,7 @@ The Tamil Nadu page also keeps its saved result dashboards in an expander.
 | `streamlit_app.py`, `hub/` | the multipage app and `hub/state_runner.py`, which runs one state's app at a time with a clean module table |
 | `requirements.txt` | single requirements file (CPU-only torch via the PyTorch CPU index) |
 | `.streamlit/config.toml` | headless, no file watcher, no telemetry |
-| `deploy/vendor/objective2-tamilnadu/` | the part of the Objective-2 Tamil Nadu tree that Tamil Nadu's portal reads (`src/`, `config.py`, `configs/`, Objective-1 CSVs without the 150 MB raw-weather and suntime files, validation-and-training weather 2016-2023). About 21 MB. `hub/state_runner.py` points Tamil Nadu at it with `O2_ROOT` |
+| `deploy/vendor/objective2-tamilnadu/` | the Objective-2 files the Tamil Nadu 100 L simulator reads (`src/`, `config.py`, `configs/`, the sealed O3 contract, two Objective-1 CSVs, weather 2016-2023). About 20 MB. `hub/state_runner.py` points Tamil Nadu at it with `O2_ROOT` |
 | `deploy/vendor/objective2-rajasthan/` | the part of the Objective-2 Rajasthan tree that Rajasthan's O3 reads (`src/`, `config.py`, `configs/`, contract and selection files, train+validation weather 2016-2023, O1 shortlist). About 20 MB. Rajasthan's `config_O2.py` normally looks for this tree OUTSIDE the repo; `hub/state_runner.py` points it here with `O2_RAJASTHAN_ROOT` |
 | `tests/test_hub_app.py` | smoke test: every page loads, each state runs on its own `o3`, vendored files present |
 | `.github/workflows/deploy-dashboard.yml` | test on every push / PR; on a passing push to `main`, copy that commit to the `deploy` branch |

@@ -1,0 +1,20 @@
+{
+ "0": {
+  "twin_edel_kWh_yr": 1025.8207833300687,
+  "twin_shield_h_yr": 545.979166666667,
+  "pcm_B0_edel_kWh_yr": 1168.8176024181878,
+  "pcm_B0_shield_h_yr": 1470.9652777777778
+ },
+ "1": {
+  "twin_edel_kWh_yr": 1214.2615888032258,
+  "twin_shield_h_yr": 259.4999999999999,
+  "pcm_B0_edel_kWh_yr": 1358.8573918273457,
+  "pcm_B0_shield_h_yr": 924.5625000000003
+ },
+ "2": {
+  "twin_edel_kWh_yr": 1051.2135656892558,
+  "twin_shield_h_yr": 427.0833333333334,
+  "pcm_B0_edel_kWh_yr": 1190.7980261648713,
+  "pcm_B0_shield_h_yr": 1426.453125000001
+ }
+}

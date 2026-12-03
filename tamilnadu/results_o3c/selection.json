@@ -1,0 +1,59 @@
+{
+ "chosen_algorithm": "sac",
+ "picks": {
+  "dqn_r0": {
+   "kind": "rl",
+   "algo": "dqn",
+   "path": "models/dqn_r0_s4/best_model.zip",
+   "seed": 4
+  },
+  "dqn_r1": {
+   "kind": "rl",
+   "algo": "dqn",
+   "path": "models/dqn_r1_s4/best_model.zip",
+   "seed": 4
+  },
+  "dqn_r2": {
+   "kind": "rl",
+   "algo": "dqn",
+   "path": "models/dqn_r2_s3/best_model.zip",
+   "seed": 3
+  },
+  "ppo_r0": {
+   "kind": "rl",
+   "algo": "ppo",
+   "path": "models/ppo_r0_s3/best_model.zip",
+   "seed": 3
+  },
+  "ppo_r1": {
+   "kind": "rl",
+   "algo": "ppo",
+   "path": "models/ppo_r1_s2/best_model.zip",
+   "seed": 2
+  },
+  "ppo_r2": {
+   "kind": "rl",
+   "algo": "ppo",
+   "path": "models/ppo_r2_s3/best_model.zip",
+   "seed": 3
+  },
+  "sac_r0": {
+   "kind": "rl",
+   "algo": "sac",
+   "path": "models/sac_r0_s4/best_model.zip",
+   "seed": 4
+  },
+  "sac_r1": {
+   "kind": "rl",
+   "algo": "sac",
+   "path": "models/sac_r1_s0/best_model.zip",
+   "seed": 0
+  },
+  "sac_r2": {
+   "kind": "rl",
+   "algo": "sac",
+   "path": "models/sac_r2_s1/best_model.zip",
+   "seed": 1
+  }
+ }
+}

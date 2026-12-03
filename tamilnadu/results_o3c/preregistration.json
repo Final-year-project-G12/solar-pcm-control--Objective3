@@ -1,0 +1,131 @@
+{
+ "written_utc": "2026-12-03T15:03:14Z",
+ "final_years": [
+  2022,
+  2023
+ ],
+ "fidelity": {
+  "dt_s": 37.5,
+  "anchors": [
+   "bottom",
+   "center",
+   "top"
+  ],
+  "control_step_h": 1
+ },
+ "primary_controller": "SAC",
+ "secondary": [
+  "B0",
+  "B1",
+  "DQN",
+  "PPO"
+ ],
+ "picks": {
+  "dqn_r0": {
+   "kind": "rl",
+   "algo": "dqn",
+   "path": "models/dqn_r0_s4/best_model.zip",
+   "seed": 4
+  },
+  "dqn_r1": {
+   "kind": "rl",
+   "algo": "dqn",
+   "path": "models/dqn_r1_s4/best_model.zip",
+   "seed": 4
+  },
+  "dqn_r2": {
+   "kind": "rl",
+   "algo": "dqn",
+   "path": "models/dqn_r2_s3/best_model.zip",
+   "seed": 3
+  },
+  "ppo_r0": {
+   "kind": "rl",
+   "algo": "ppo",
+   "path": "models/ppo_r0_s3/best_model.zip",
+   "seed": 3
+  },
+  "ppo_r1": {
+   "kind": "rl",
+   "algo": "ppo",
+   "path": "models/ppo_r1_s2/best_model.zip",
+   "seed": 2
+  },
+  "ppo_r2": {
+   "kind": "rl",
+   "algo": "ppo",
+   "path": "models/ppo_r2_s3/best_model.zip",
+   "seed": 3
+  },
+  "sac_r0": {
+   "kind": "rl",
+   "algo": "sac",
+   "path": "models/sac_r0_s4/best_model.zip",
+   "seed": 4
+  },
+  "sac_r1": {
+   "kind": "rl",
+   "algo": "sac",
+   "path": "models/sac_r1_s0/best_model.zip",
+   "seed": 0
+  },
+  "sac_r2": {
+   "kind": "rl",
+   "algo": "sac",
+   "path": "models/sac_r2_s1/best_model.zip",
+   "seed": 1
+  }
+ },
+ "model_sha256": {
+  "dqn_r0": "78f1b597b1bc78bf0b5eb2b7e5d9915cd2e2cc69e39c6f6244e6dbbc5590d073",
+  "dqn_r1": "abc545a2cd33c6fea82757bf2018eb1d14a2d8030d9fef2ca935467482fcbb07",
+  "dqn_r2": "0df17fc4d85cc2b2cccfd118890c292cb0e19b0d4d76eb9245af10af8ef6df4d",
+  "ppo_r0": "da744efeb663ff54e92b98aa7b84022c6705295d3e50ef5e9298f54a6e3df655",
+  "ppo_r1": "c76d40064e624fe3f4ad281ad7b30ad7ec03f7c3b8afe297c1a8e5e336e221dc",
+  "ppo_r2": "54ac6d3d303217446261c98e8cba7e1c477ae25ea2867625757d91f7e1417186",
+  "sac_r0": "5816c71c0122a8c1460afacfec490cd1db917a1e57b4de924c431b6eee39970d",
+  "sac_r1": "00cc4036c826477dd4897c204576e2defe70e2808cdba40cc347b1c675fe584f",
+  "sac_r2": "da727874dc47625361b5a85350cf6176e2f03a1b5ba0cba0f6c928649fcc0616"
+ },
+ "code_sha256": {
+  "plant.py": "5662948f0ad2c8ec38f5efffe3d273741d81d24106940fce366ab570f2dfcec3",
+  "env.py": "5aa8188fcfa68166700a86ead90f68054a25694b2e36663d39372a19018d1a08",
+  "reward.py": "35396b51a13d94bbd93bb1ff7267a1f869ac1dd8013207e3d533394ff7f0c5f5",
+  "controllers.py": "aab1b4d36bfcd346301d67cf662fbf1cc2dd7f1e49addaad0a13cdc1327ecfa7",
+  "evaluate.py": "e663f4542017285ec013e323995fc14ad1fea33351ed97e96e66014f04a6cda4"
+ },
+ "b1": {
+  "0": {
+   "base": 0.05,
+   "thr": 68.0,
+   "delivery_vs_b0": 0.9539830728305984,
+   "shield_cut": 0.5134168064790066,
+   "b0_g_annual": 1141.7862034424986,
+   "b0_shield_h": 1341.0833333333335
+  },
+  "1": {
+   "base": 0.05,
+   "thr": 68.0,
+   "delivery_vs_b0": 0.9698635375317386,
+   "shield_cut": 0.47743494469937353,
+   "b0_g_annual": 1332.6653564308517,
+   "b0_shield_h": 839.1631944444443
+  },
+  "2": {
+   "base": 0.05,
+   "thr": 65.0,
+   "delivery_vs_b0": 0.9501473295700681,
+   "shield_cut": 0.520584189638077,
+   "b0_g_annual": 1157.4928283378079,
+   "b0_shield_h": 1320.2048611111118
+  }
+ },
+ "contract_sha256": "a619bb94325a52a9823f164f27068c662ba2a351681ca4f49e65272e39434522",
+ "rules": [
+  "acceptance per regime: delivery (annual E_del45) >= 95 % of B0 and zero over-limit hours",
+  "among accepted: more shield-hour reduction vs B0 is better",
+  "'beats B1' requires BOTH delivery >= B1 and shield hours <= B1 (a trade-off is reported as a trade-off)",
+  "final years are run once; no controller, weight or threshold changes afterwards"
+ ],
+ "disclosure": "2020-21 chose the O2 design and the controllers. 2022-25 were run by O2 as report-only constant-flow evaluations, so 2022-23 are not unseen weather for the project. The learned policies observe the irradiance of the hour being controlled (mildly optimistic; the ghi_lag_1h stress case on 2020-21 measures the effect). B1 does not use irradiance."
+}

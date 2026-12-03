@@ -10,10 +10,10 @@ The project contains three state-specific implementations:
 | Folder | State | Selected agent | Documentation |
 |---|---|---|---|
 | [`rajasthan/`](rajasthan/) | Rajasthan | DQN (locked test, regime 1) and SAC (validation, regimes 0–2) | [`docs/OBJECTIVE_3_README.md`](rajasthan/docs/OBJECTIVE_3_README.md) |
-| [`tamilnadu/`](tamilnadu/) | Tamil Nadu | SAC, trained with a realistic smart-persistence forecast | [`docs/OBJECTIVE_3_README.md`](tamilnadu/docs/OBJECTIVE_3_README.md) |
+| [`tamilnadu/`](tamilnadu/) | Tamil Nadu | SAC, controlling collector flow only (100 L plant) | [`README.md`](tamilnadu/README.md) |
 | [`uttarakhand/`](uttarakhand/) | Uttarakhand | PPO (recommended over DQN and SAC) | [`legacy_50L/docs/FINDINGS.md`](uttarakhand/legacy_50L/docs/FINDINGS.md) (50 L, archived; rebuild: [`docs/O3_COMMON100L_PLAN.md`](uttarakhand/docs/O3_COMMON100L_PLAN.md)) |
 
-Headline results (each against an always-charge baseline, B0, with zero hard-limit violations): Tamil Nadu SAC keeps 97–99% of B0 delivery with 33–54% fewer safety-shield activations; Rajasthan's locked-test DQN keeps 98% with 61% fewer shield hours; Uttarakhand's PPO removes about 99% of shield time but gives up 8–11% of delivery. The states use different shield metrics and pass rules, so verdicts are not directly comparable. Forecasts are smart persistence on the clear-sky index rather than a perfect look-ahead.
+Headline results (each against an always-charge baseline, B0, with zero hard-limit violations): Tamil Nadu SAC (2022–23) keeps 99–102% of B0 delivery with 31–48% fewer overheat-guard hours (it beats a tuned rule in 2 of 3 regimes); Rajasthan's locked-test DQN keeps 98% with 61% fewer shield hours; Uttarakhand's PPO removes about 99% of shield time but gives up 8–11% of delivery. The states use different shield metrics and pass rules, so verdicts are not directly comparable. Forecasts are smart persistence on the clear-sky index rather than a perfect look-ahead.
 
 Both implementations provide:
 
@@ -29,7 +29,7 @@ Live app: [https://solar-pcm-control--objective3-ohrrdnt9lzp2fgngxmmjdb.streamli
 
 One Streamlit app at the repo root shows every state: `streamlit run streamlit_app.py` (needs `pip install -r requirements.txt`).
 Rajasthan and Uttarakhand run their own unmodified apps (`hub/state_runner.py` keeps their two `o3` packages apart); Tamil Nadu shows its
-saved result dashboards. Deployment to Streamlit Community Cloud, the CI/CD workflow and the known limits are in
+own live-replay and results portal. Deployment to Streamlit Community Cloud, the CI/CD workflow and the known limits are in
 [`deploy/README.md`](deploy/README.md).
 
 ## Getting started
@@ -42,7 +42,7 @@ cd rajasthan
 python -m pip install -r requirements.txt
 ```
 
-Tamil Nadu and Uttarakhand have the same project structure; use each state's documentation and dependency configuration when running it.
+Use each state's documentation and dependency configuration when running it.
 
 Run the Rajasthan verification and test suite with:
 

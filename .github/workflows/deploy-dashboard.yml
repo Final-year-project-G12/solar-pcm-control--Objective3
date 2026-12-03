@@ -16,7 +16,7 @@ on:
       - "deploy/**"
       - "rajasthan/**"
       - "uttarakhand/**"
-      - "tamilnadu/results/**"
+      - "tamilnadu/**"
       - "tests/test_hub_app.py"
       - ".github/workflows/deploy-dashboard.yml"
   pull_request:
