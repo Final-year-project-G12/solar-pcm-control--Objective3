@@ -21,10 +21,12 @@ No run spent time over a hard temperature limit. The plain-tank comparison was a
 ## Where things are
 | Path | Content |
 |---|---|
-| [`o3c/README.md`](o3c/README.md) | method, full results, sensor faults, limits |
-| [`results_o3c/O4_HANDOFF.md`](results_o3c/O4_HANDOFF.md) | controller interface for Objective 4 |
-| `results_o3c/` | result tables, `figures/`, `dashboard.html`, pre-registration, the three SAC models (`models/`, `deploy/`) |
+| [`final_output/OBJ3_FINAL_OUTPUT.md`](final_output/OBJ3_FINAL_OUTPUT.md) | **start here**: results, forecast check, sensor faults |
+| `final_output/regime0/` `regime1/` `regime2/` | per-regime result tables and SAC policy |
+| [`final_output/reports/O4_HANDOFF.md`](final_output/reports/O4_HANDOFF.md) | controller interface for Objective 4 |
+| [`docs/METHOD.md`](docs/METHOD.md), [`docs/HOW_TO_RUN.md`](docs/HOW_TO_RUN.md) | method, limits, commands |
 | `o3c/`, `tests_o3c/` | code and tests |
+| `results_o3c/` | everything the code wrote, pre-registration, the three SAC models (`models/`, `deploy/`) |
 | `../deploy/vendor/objective2-tamilnadu/` | the Objective 2 files the simulator reads |
 
 Only the three deployed SAC models are stored here; the other trained models are summarised in the CSV files but not
